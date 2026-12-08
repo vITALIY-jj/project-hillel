@@ -1,24 +1,39 @@
 
-import StatefulComponent from "./components/StatefulComponent";
-import StatelessComponent from "./components/StatelessComponent";
+import { BrowserRouter, Routes, Route, NavLink } from "react-router";
+
+import Home from "./components/home";
+import About from "./components/about";
+import Contact from "./components/Contact";
+
 import "./App.css";
 
 function App() {
   return (
-    <main className="container">
-      <h1>React Stateful vs Stateless</h1>
+    <BrowserRouter>
+      <div className="app">
+        <nav className="navigation">
+          <NavLink to="/" end className={({ isActive }) => isActive ? "active-link" : ""}>
+            Home
+          </NavLink>
 
-      <StatefulComponent />
+          <NavLink to="/about" className={({ isActive }) => isActive ? "active-link" : ""}>
+            About
+          </NavLink>
 
-      <section>
-        <h2>Stateless Component Example</h2>
+          <NavLink to="/contact" className={({ isActive }) => isActive ? "active-link" : ""}>
+            Contact
+          </NavLink>
+        </nav>
 
-        <StatelessComponent
-          title="Example component"
-          description="This component receives data through props and displays it."
-        />
-      </section>
-    </main>
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
   );
 }
 
