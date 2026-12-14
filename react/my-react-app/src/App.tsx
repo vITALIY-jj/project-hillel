@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import UserDirectory from "./components/UserDirectory";
+import RegistrationForm from "./components/RegistrationForm";
 import { useAppDispatch, useAppSelector } from "./redux/hooks";
 import { fetchUsers } from "./redux/asyncActions/fetchUsers";
 import { selectTheme, selectUsersStatus, toggleTheme } from "./redux/slices/appSlice";
@@ -38,6 +39,7 @@ function App() {
             <span className="context-note"><strong>Redux store</strong><span>→</span> App → UserDirectory → UserCard → UserStatus</span>
           </section>
           <UserDirectory />
+          <RegistrationForm />
         </main>
         <footer className="app-footer">Request state is managed by <code>createAsyncThunk</code></footer>
       </div>
