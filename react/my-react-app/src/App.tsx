@@ -1,39 +1,32 @@
-
-import { BrowserRouter, Routes, Route, NavLink } from "react-router";
-
-import Home from "./components/home";
-import About from "./components/about";
-import Contact from "./components/Contact";
-
+﻿import { useContext } from "react";
+import { AppContext } from "./context/AppContext.jsx";
+import UserDirectory from "./components/UserDirectory";
 import "./App.css";
 
 function App() {
+  const { theme, toggleTheme } = useContext(AppContext);
   return (
-    <BrowserRouter>
-      <div className="app">
-        <nav className="navigation">
-          <NavLink to="/" end className={({ isActive }) => isActive ? "active-link" : ""}>
-            Home
-          </NavLink>
-
-          <NavLink to="/about" className={({ isActive }) => isActive ? "active-link" : ""}>
-            About
-          </NavLink>
-
-          <NavLink to="/contact" className={({ isActive }) => isActive ? "active-link" : ""}>
-            Contact
-          </NavLink>
-        </nav>
-
+    <div className="app-shell">
+      <div className="app-container">
+        <header className="topbar">
+          <div className="brand"><span className="brand-mark">✦</span><span>Свій простір</span></div>
+          <button className="theme-button" onClick={toggleTheme} type="button" aria-label="Змінити тему">
+            <span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span>
+            {theme === "light" ? "Темна тема" : "Світла тема"}
+          </button>
+        </header>
         <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
+          <section className="hero">
+            <p className="eyebrow">ПРИКЛАД REACT CONTEXT</p>
+            <h1>Уся команда<br />в одному місці</h1>
+            <p className="hero-copy">Список учасників і налаштування теми доступні компонентам через контекст — без передавання пропсів через кожен рівень.</p>
+            <span className="context-note"><strong>AppContext</strong><span>→</span> App → UserDirectory → UserCard → UserStatus</span>
+          </section>
+          <UserDirectory />
         </main>
+        <footer className="app-footer">Дані отримано з <code>useContext(AppContext)</code></footer>
       </div>
-    </BrowserRouter>
+    </div>
   );
 }
 
