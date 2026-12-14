@@ -1,10 +1,8 @@
-import { useContext } from "react";
-import { AppContext } from "../context/AppContext.jsx";
-
-type User = { id: number; name: string; role: string; online: boolean };
+import { useAppSelector } from "../redux/hooks";
+import { selectUsers, type User } from "../redux/slices/appSlice";
 
 export default function UserDirectory() {
-  const { users }: { users: User[] } = useContext(AppContext);
+  const users = useAppSelector(selectUsers);
 
   return (
     <section className="directory" aria-labelledby="directory-title">
