@@ -1,33 +1,34 @@
-# React Redux Toolkit — простір команди
+# React Redux Toolkit async example
 
-Навчальний застосунок на React і Vite. Він демонструє зберігання глобальних даних у Redux Toolkit: списку учасників команди та активної теми інтерфейсу.
+A React and Vite learning project that loads team members from JSONPlaceholder with Redux Toolkit `createAsyncThunk`. The Redux store tracks the request lifecycle and the UI presents loading, success, and error states.
 
-## Аналіз стану
+## State and async flow
 
-- Список користувачів потрібен `UserDirectory` та вкладеним карткам, які показують ім'я, роль і статус онлайн.
-- Тема потрібна `App` для підпису кнопки та оформлення сторінки.
-- `App` перемикає тему дією `toggleTheme`; `UserDirectory` читає користувачів селектором `selectUsers`.
+- `fetchUsers` requests `https://jsonplaceholder.typicode.com/users` and maps the response to the app's user model.
+- `App` starts the request when the store is idle and selects the current theme and request status.
+- `UserDirectory` selects users, loading status, and errors; it dispatches `fetchUsers` again when the user chooses **Try again**.
+- `appSlice` handles `pending`, `fulfilled`, and `rejected` actions. The theme remains a synchronous Redux action.
+- JSONPlaceholder does not provide presence data, so online/offline labels are generated from each user's ID for this UI demo.
 
-Раніше ці дані зберігалися в `AppContext`. Тепер вони централізовані у Redux store.
+## Install and run
 
-## Встановлення та запуск
-
-Потрібен Node.js з npm.
+Requires Node.js and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Відкрийте адресу, яку Vite покаже в терміналі (зазвичай `http://localhost:5173`). Для production-збірки виконайте `npm run build`.
+Open the local URL printed by Vite (usually `http://localhost:5173`). Create a production build with `npm run build`.
 
-## Структура Redux
+## Project structure
 
-- `src/redux/store.ts` створює store через `configureStore`.
-- `src/redux/slices/appSlice.ts` містить початкові дані, reducer `toggleTheme`, action та селектори.
-- `src/redux/hooks.ts` надає типізовані хуки `useAppDispatch` і `useAppSelector`.
-- `src/main.tsx` підключає store через `Provider` з React Redux.
+- `src/redux/asyncActions/fetchUsers.ts` defines the async thunk.
+- `src/redux/slices/appSlice.ts` stores users, theme, request status, and error state.
+- `src/redux/store.ts` configures the Redux store.
+- `src/redux/hooks.ts` exports typed Redux hooks.
+- `src/main.tsx` provides the store to React through React Redux `Provider`.
 
-## Демо
+## Demo
 
-Демо ще не розгорнуте. Після деплою на Vercel або Netlify додайте сюди посилання.
+Not deployed yet. Add the Vercel or Netlify URL here after deployment.

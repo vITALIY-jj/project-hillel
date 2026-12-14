@@ -1,21 +1,35 @@
-import { useAppSelector } from "../redux/hooks";
-import { selectUsers, type User } from "../redux/slices/appSlice";
+import { useAppDispatch, useAppSelector } from "../redux/hooks";
+import { fetchUsers } from "../redux/asyncActions/fetchUsers";
+import { selectUsers, selectUsersError, selectUsersStatus, type User } from "../redux/slices/appSlice";
 
 export default function UserDirectory() {
+  const dispatch = useAppDispatch();
   const users = useAppSelector(selectUsers);
+  const status = useAppSelector(selectUsersStatus);
+  const error = useAppSelector(selectUsersError);
 
   return (
-    <section className="directory" aria-labelledby="directory-title">
+    <section className="directory" aria-labelledby="directory-title" aria-live="polite">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">КОМАНДА</p>
-          <h2 id="directory-title">Учасники простору</h2>
+          <p className="eyebrow">TEAM</p>
+          <h2 id="directory-title">Team members</h2>
         </div>
-        <span className="count-badge">{users.length} учасники</span>
+        {status === "succeeded" && <span className="count-badge">{users.length} members</span>}
       </div>
-      <div className="user-list">
-        {users.map((user) => <UserCard key={user.id} user={user} />)}
-      </div>
+
+      {status === "loading" && <p className="request-message">Loading team members...</p>}
+      {status === "failed" && (
+        <div className="request-error" role="alert">
+          <p>Could not load team members. {error}</p>
+          <button className="retry-button" onClick={() => void dispatch(fetchUsers())} type="button">Try again</button>
+        </div>
+      )}
+      {status === "succeeded" && (
+        <div className="user-list">
+          {users.map((user) => <UserCard key={user.id} user={user} />)}
+        </div>
+      )}
     </section>
   );
 }
@@ -38,7 +52,7 @@ function UserCard({ user }: { user: User }) {
 function UserStatus({ online }: { online: boolean }) {
   return (
     <span className={`status ${online ? "is-online" : "is-offline"}`}>
-      <span className="status-dot" />{online ? "Онлайн" : "Не в мережі"}
+      <span className="status-dot" />{online ? "Online" : "Offline"}
     </span>
   );
 }
