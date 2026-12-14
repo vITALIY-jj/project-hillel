@@ -2,7 +2,7 @@
 
 A React and Vite learning project that loads team members from JSONPlaceholder with Redux Toolkit `createAsyncThunk`. The Redux store tracks the request lifecycle and the UI presents loading, success, and error states.
 
-The app also includes a profile registration form managed by Formik and validated with Yup.
+The interface uses Material UI components and a light/dark theme. It also includes a profile registration form managed by Formik and validated with Yup.
 
 ## State and async flow
 
@@ -25,6 +25,8 @@ npm install
 npm run dev
 ```
 
+Material UI, Formik, and Yup are included in the project dependencies and installed by `npm install`.
+
 Open the local URL printed by Vite (usually `http://localhost:5173`). Create a production build with `npm run build`.
 
 ## Project structure
@@ -34,6 +36,7 @@ Open the local URL printed by Vite (usually `http://localhost:5173`). Create a p
 - `src/redux/store.ts` configures the Redux store.
 - `src/redux/hooks.ts` exports typed Redux hooks.
 - `src/main.tsx` provides the store to React through React Redux `Provider`.
+- Material UI components provide the responsive cards, status labels, fields, buttons, and theme-aware styling. `App` applies the current Redux theme through MUI's `ThemeProvider`.
 
 ## Demo
 

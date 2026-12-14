@@ -1,3 +1,4 @@
+import { Alert, Avatar, Box, Button, Card, CardContent, Chip, CircularProgress, Paper, Typography } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../redux/hooks";
 import { fetchUsers } from "../redux/asyncActions/fetchUsers";
 import { selectUsers, selectUsersError, selectUsersStatus, type User } from "../redux/slices/appSlice";
@@ -9,28 +10,32 @@ export default function UserDirectory() {
   const error = useAppSelector(selectUsersError);
 
   return (
-    <section className="directory" aria-labelledby="directory-title" aria-live="polite">
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">TEAM</p>
-          <h2 id="directory-title">Team members</h2>
-        </div>
-        {status === "succeeded" && <span className="count-badge">{users.length} members</span>}
-      </div>
+    <Paper component="section" variant="outlined" className="directory" aria-labelledby="directory-title" aria-live="polite">
+      <Box className="section-heading" sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <Box>
+          <Typography className="eyebrow" component="p">TEAM</Typography>
+          <Typography id="directory-title" variant="h2" component="h2">Team members</Typography>
+        </Box>
+        {status === "succeeded" && <Chip label={`${users.length} members`} color="primary" size="small" />}
+      </Box>
 
-      {status === "loading" && <p className="request-message">Loading team members...</p>}
+      {status === "loading" && (
+        <Box className="request-message" sx={{ display: "flex", gap: 1.5, alignItems: "center", justifyContent: "center" }}>
+          <CircularProgress size={20} aria-label="Loading team members" />
+          <Typography color="text.secondary">Loading team members...</Typography>
+        </Box>
+      )}
       {status === "failed" && (
-        <div className="request-error" role="alert">
-          <p>Could not load team members. {error}</p>
-          <button className="retry-button" onClick={() => void dispatch(fetchUsers())} type="button">Try again</button>
-        </div>
+        <Alert severity="error" action={<Button color="inherit" size="small" onClick={() => void dispatch(fetchUsers())}>Try again</Button>}>
+          Could not load team members. {error}
+        </Alert>
       )}
       {status === "succeeded" && (
-        <div className="user-list">
+        <Box className="user-list" sx={{ display: "grid", gap: 1 }}>
           {users.map((user) => <UserCard key={user.id} user={user} />)}
-        </div>
+        </Box>
       )}
-    </section>
+    </Paper>
   );
 }
 
@@ -38,21 +43,19 @@ function UserCard({ user }: { user: User }) {
   const initials = user.name.split(" ").map((part) => part[0]).slice(0, 2).join("");
 
   return (
-    <article className="user-card">
-      <div className="avatar" aria-hidden="true">{initials}</div>
-      <div className="user-info">
-        <h3>{user.name}</h3>
-        <p>{user.role}</p>
-      </div>
-      <UserStatus online={user.online} />
-    </article>
+    <Card variant="outlined" className="user-card">
+      <CardContent sx={{ display: "flex", alignItems: "center", gap: 1.75, p: "15px !important" }}>
+        <Avatar sx={{ bgcolor: "primary.light", color: "primary.dark", fontWeight: 800 }}>{initials}</Avatar>
+        <Box className="user-info" sx={{ flex: 1, minWidth: 0 }}>
+          <Typography component="h3" variant="subtitle2" sx={{ fontWeight: 700 }}>{user.name}</Typography>
+          <Typography component="p" variant="body2" color="text.secondary">{user.role}</Typography>
+        </Box>
+        <UserStatus online={user.online} />
+      </CardContent>
+    </Card>
   );
 }
 
 function UserStatus({ online }: { online: boolean }) {
-  return (
-    <span className={`status ${online ? "is-online" : "is-offline"}`}>
-      <span className="status-dot" />{online ? "Online" : "Offline"}
-    </span>
-  );
+  return <Chip label={online ? "Online" : "Offline"} color={online ? "success" : "default"} size="small" variant="outlined" />;
 }
